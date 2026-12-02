@@ -1,4 +1,4 @@
-import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
+import { getAgentDir, type ExtensionAPI, type ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as os from "node:os";
@@ -38,7 +38,7 @@ interface LocalLLMSettings {
 
 // ─── settings.json persistence ────────────────────────────────────
 
-const SETTINGS_FILE = path.join(os.homedir(), ".pi", "agent", "settings.json");
+const SETTINGS_FILE = path.join(getAgentDir(), "settings.json");
 const SETTINGS_KEY = "localllm";
 
 function readSettings(): LocalLLMSettings {
